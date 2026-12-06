@@ -124,11 +124,10 @@ auto-shutdown if you want it to remain online 24/7.
    cd log_in
    ```
 
-   The production deployment also requires `compose.gcp.yaml`, `Caddyfile`,
+   The production deployment also requires `compose.azure.yaml`, `Caddyfile`,
    `frontend/Dockerfile.prod`, and `frontend/nginx.conf` in the repository.
-   The Compose file retains its original GCP name, but uses standard Docker
-   Compose services and has no GCP dependency. If these files have not been
-   pushed to GitHub, copy them from your working copy to the VM.
+   If these files have not been pushed to GitHub, copy them from your working
+   copy to the VM.
 
 5. Create a private environment file on the VM:
 
@@ -162,15 +161,15 @@ auto-shutdown if you want it to remain online 24/7.
 6. Build and start the production stack:
 
    ```bash
-   sudo docker compose --env-file .env.azure -f compose.gcp.yaml up -d --build
-   sudo docker compose --env-file .env.azure -f compose.gcp.yaml ps
+   sudo docker compose --env-file .env.azure -f compose.azure.yaml up -d --build
+   sudo docker compose --env-file .env.azure -f compose.azure.yaml ps
    ```
 
    Open `https://my-login-app.eastasia.cloudapp.azure.com`. Check startup
    output with:
 
    ```bash
-   sudo docker compose --env-file .env.azure -f compose.gcp.yaml logs --tail=100
+   sudo docker compose --env-file .env.azure -f compose.azure.yaml logs --tail=100
    ```
 
 The database is stored in a Docker volume, but a volume on one VM is not a
